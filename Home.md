@@ -18,20 +18,13 @@ Second, initiate the Decoder object.
 
 `$report_decoder = new ReportDecoder();`
 
-Finally, send it the report string you want decoded.
+Finally, call your report types respective decoder function with the report.
 
-`$decoded_report = $report_decoder->getDecodedReport($raw_report_string);`
+`$decoded_report = $report_decoder->getDecodedMetar($raw_report);`
 
-Alternatively, if you already know the type of report to be decoded, pass it to the decoder.
+The `getDecodedMetar` function will return a `DecodedMetar` object containing the relevant information.
 
-```
-use ReportDecoder\Entity\Value;
-$decoded_report = $report_decoder->getDecodedReport($raw_report_string, Value::REPORT_TAF);
-```
-
-The `getDecodedReport` function will return a `DecodedReport` object containing the relevant information.
-
-There are global function for this class which include
+`DecodedMetar` extends a `DecodedReport` class which contains the following functions available to all decoded report types.
 
 ```
 /*
